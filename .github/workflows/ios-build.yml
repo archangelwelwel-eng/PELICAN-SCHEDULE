@@ -1,0 +1,21 @@
+name: iOS build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode.app
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen generate
+      - name: Build for iOS Simulator
+        run: xcodebuild -project PELICAN-SCHEDULE.xcodeproj -scheme PelicanSchedule -sdk iphonesimulator -configuration Debug CODE_SIGNING_ALLOWED=NO build
