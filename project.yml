@@ -13,7 +13,6 @@ targets:
       - path: PelicanSchedule
         excludes:
           - Info.plist
-      - path: PelicanSchedule/ScheduleData.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.pelican.schedule
