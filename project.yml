@@ -1,0 +1,39 @@
+name: PELICAN-SCHEDULE
+options:
+  bundleIdPrefix: com.pelican
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+
+targets:
+  PelicanSchedule:
+    type: application
+    platform: iOS
+    sources:
+      - path: PelicanSchedule
+        excludes:
+          - Info.plist
+      - path: PelicanSchedule/ScheduleData.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.pelican.schedule
+        INFOPLIST_FILE: PelicanSchedule/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
+
+  PelicanScheduleWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: PelicanScheduleWidget
+      - path: PelicanSchedule/ScheduleData.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.pelican.schedule.widget
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_NSExtension_NSExtensionPointIdentifier: com.apple.widgetkit-extension
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        APPLICATION_EXTENSION_API_ONLY: YES
