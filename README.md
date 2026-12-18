@@ -1,25 +1,26 @@
 # PELICAN SCHEDULE
 
-Native iOS timetable app and home-screen widget for subgroup 2.
+Нативное iOS-приложение с виджетом расписания для группы ЕГ-ХЭ_Об261, 2-я подгруппа.
 
-## Structure
+## Что делает приложение
 
-- `PelicanSchedule/` — SwiftUI app and timetable data.
-- `PelicanScheduleWidget/` — WidgetKit extension.
-- `project.yml` — XcodeGen project definition.
-- `.github/workflows/ios-build.yml` — unsigned simulator build check.
+- Загружает публичную страницу расписания rsp-vspu.online при открытии и по кнопке обновления.
+- Показывает ближайшие пары и полный список на сегодня.
+- Виджет загружает страницу при запросе новой timeline и показывает ближайшую пару; средний и большой виджеты также показывают список занятий.
+- При отсутствии сети приложение использует последний сохранённый снимок расписания.
+- WidgetKit управляет частотой перерисовки виджета и может задержать обновление.
 
-## Build
+## Структура
 
-Install XcodeGen, then run:
+- PelicanSchedule/ — SwiftUI-приложение, загрузчик и модель расписания.
+- PelicanScheduleWidget/ — WidgetKit extension.
+- project.yml — конфигурация XcodeGen.
+- .github/workflows/ios-build.yml — облачная сборка на GitHub macOS runner. Сейчас она проверяет компиляцию для симулятора, не выпускает устанавливаемый IPA.
 
-```sh
-xcodegen generate
-xcodebuild -project PELICAN-SCHEDULE.xcodeproj -scheme PelicanSchedule -sdk iphonesimulator -configuration Debug CODE_SIGNING_ALLOWED=NO build
-```
+## Сборка
 
-A signed, device-installable IPA requires Apple code signing. The CI workflow only checks compilation.
+GitHub Actions генерирует Xcode project через XcodeGen и собирает приложение вместе с виджетом на runner с Xcode 27. Для установки на iPhone нужен подписанный IPA с provisioning profile. Секреты подписи в репозиторий не добавляй.
 
-## Timetable
+## Ограничения
 
-Schedule entries are based on screenshots supplied by the user for subgroup 2. Verify entries against the university's live timetable before relying on them. Week parity currently uses 14 December 2026 as the denominator-week anchor.
+Расписание загружается из публичной HTML-страницы, поскольку у сервиса не обнаружен документированный API. Если разметка сайта изменится или сайт будет блокировать запросы из iOS, парсер нужно будет обновить.
