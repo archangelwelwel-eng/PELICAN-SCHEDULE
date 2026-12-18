@@ -15,12 +15,14 @@
 - PelicanSchedule/ — SwiftUI-приложение, загрузчик и модель расписания.
 - PelicanScheduleWidget/ — WidgetKit extension.
 - project.yml — конфигурация XcodeGen.
-- .github/workflows/ios-build.yml — облачная сборка на GitHub macOS runner. Сейчас она проверяет компиляцию для симулятора, не выпускает устанавливаемый IPA.
+- .github/workflows/ios-build.yml — облачная сборка симулятора и IPA для iPhone.
 
-## Сборка
+## Получить IPA
 
-GitHub Actions генерирует Xcode project через XcodeGen и собирает приложение вместе с виджетом на runner с Xcode 27. Для установки на iPhone нужен подписанный IPA с provisioning profile. Секреты подписи в репозиторий не добавляй.
+GitHub Actions собирает неподписанный `PelicanSchedule-unsigned.ipa` как artifact. Workflow запускается для pull request в `main` и при push в `main`. Открой успешный запуск в Actions и скачай artifact `pelican-schedule-unsigned-ipa`.
+
+IPA намеренно не подписан. На Windows его можно импортировать в AltStore Classic и установить с бесплатным Apple ID. Для AltStore Classic потребуется AltServer на Windows; следуй [инструкции для Windows](https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows). Бесплатная подпись действует около 7 дней, поэтому AltStore нужно периодически обновлять через AltServer. Бесплатный аккаунт ограничивает число одновременно установленных приложений и App ID. Платная подписка Apple Developer для личной установки не нужна.
 
 ## Ограничения
 
-Расписание загружается из публичной HTML-страницы, поскольку у сервиса не обнаружен документированный API. Если разметка сайта изменится или сайт будет блокировать запросы из iOS, парсер нужно будет обновить.
+Расписание загружается из публичной HTML-страницы, поскольку у сервиса не обнаружен документированный API. Если разметка сайта изменится или сайт будет блокировать запросы из iOS, парсер нужно будет обновить. Частота обновления виджета ограничена iOS.
