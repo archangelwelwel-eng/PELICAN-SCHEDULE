@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 jobs:
-  build:
+  simulator:
     runs-on: xcode-27
     steps:
       - uses: actions/checkout@v4
@@ -17,3 +17,27 @@ jobs:
         run: xcodegen generate
       - name: Build app and widget for iOS Simulator
         run: xcodebuild -project PELICAN-SCHEDULE.xcodeproj -scheme PelicanSchedule -sdk iphonesimulator -destination "generic/platform=iOS Simulator" -configuration Debug CODE_SIGNING_ALLOWED=NO build
+
+  unsigned-ipa:
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen generate
+      - name: Build app and widget for iPhone
+        run: xcodebuild -project PELICAN-SCHEDULE.xcodeproj -scheme PelicanSchedule -sdk iphoneos -destination "generic/platform=iOS" -configuration Release -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p package/Payload
+          cp -R build/Build/Products/Release-iphoneos/PelicanSchedule.app package/Payload/
+          cd package
+          zip -qr ../PelicanSchedule-unsigned.ipa Payload
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: pelican-schedule-unsigned-ipa
+          path: PelicanSchedule-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 7
