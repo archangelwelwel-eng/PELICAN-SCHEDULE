@@ -28,6 +28,13 @@ jobs:
         run: xcodegen generate
       - name: Build app and widget for iPhone
         run: xcodebuild -project PELICAN-SCHEDULE.xcodeproj -scheme PelicanSchedule -sdk iphoneos -destination "generic/platform=iOS" -configuration Release -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Verify the executable can accept LC_RPATH
+        run: |
+          APP="build/Build/Products/Release-iphoneos/PelicanSchedule.app"
+          EXECUTABLE=$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$APP/Info.plist")
+          cp "$APP/$EXECUTABLE" build/rpath-check
+          /usr/bin/install_name_tool -add_rpath "@executable_path/Frameworks" build/rpath-check
+          /usr/bin/otool -l build/rpath-check | grep -A 2 LC_RPATH
       - name: Package unsigned IPA
         run: |
           mkdir -p package/Payload
