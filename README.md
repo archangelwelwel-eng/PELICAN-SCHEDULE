@@ -1,25 +1,28 @@
 # PELICAN SCHEDULE
 
-Native iOS timetable app and home-screen widget for subgroup 2.
+Нативное iOS-приложение с виджетом расписания для группы ЕГ-ХЭ_Об261, 2-я подгруппа.
 
-## Structure
+## Что делает приложение
 
-- `PelicanSchedule/` — SwiftUI app and timetable data.
-- `PelicanScheduleWidget/` — WidgetKit extension.
-- `project.yml` — XcodeGen project definition.
-- `.github/workflows/ios-build.yml` — unsigned simulator build check.
+- Загружает публичную страницу расписания rsp-vspu.online при открытии и по кнопке обновления.
+- Показывает ближайшие пары и полный список на сегодня.
+- Виджет загружает страницу при запросе новой timeline и показывает ближайшую пару; средний и большой виджеты также показывают список занятий.
+- При отсутствии сети приложение использует последний сохранённый снимок расписания.
+- WidgetKit управляет частотой перерисовки виджета и может задержать обновление.
 
-## Build
+## Структура
 
-Install XcodeGen, then run:
+- PelicanSchedule/ — SwiftUI-приложение, загрузчик и модель расписания.
+- PelicanScheduleWidget/ — WidgetKit extension.
+- project.yml — конфигурация XcodeGen.
+- .github/workflows/ios-build.yml — облачная сборка симулятора и IPA для iPhone.
 
-```sh
-xcodegen generate
-xcodebuild -project PELICAN-SCHEDULE.xcodeproj -scheme PelicanSchedule -sdk iphonesimulator -configuration Debug CODE_SIGNING_ALLOWED=NO build
-```
+## Получить IPA
 
-A signed, device-installable IPA requires Apple code signing. The CI workflow only checks compilation.
+GitHub Actions собирает неподписанный `PelicanSchedule-unsigned.ipa` как artifact. Workflow запускается для pull request в `main` и при push в `main`. Открой успешный запуск в Actions и скачай artifact `pelican-schedule-unsigned-ipa`.
 
-## Timetable
+IPA намеренно не подписан. На Windows его можно импортировать в AltStore Classic и установить с бесплатным Apple ID. Для AltStore Classic потребуется AltServer на Windows; следуй [инструкции для Windows](https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows). Бесплатная подпись действует около 7 дней, поэтому AltStore нужно периодически обновлять через AltServer. Бесплатный аккаунт ограничивает число одновременно установленных приложений и App ID. Платная подписка Apple Developer для личной установки не нужна.
 
-Schedule entries are based on screenshots supplied by the user for subgroup 2. Verify entries against the university's live timetable before relying on them. Week parity currently uses 14 December 2026 as the denominator-week anchor.
+## Ограничения
+
+Расписание загружается из публичной HTML-страницы, поскольку у сервиса не обнаружен документированный API. Если разметка сайта изменится или сайт будет блокировать запросы из iOS, парсер нужно будет обновить. Частота обновления виджета ограничена iOS.
